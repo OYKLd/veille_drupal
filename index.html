@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Templates dans Drupal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            max-width: 900px;
+            padding: 40px;
+            text-align: center;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #87ceeb;
+        }
+
+        p, li {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .code-block {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: left;
+            border-left: 4px solid #ffd700;
+            backdrop-filter: blur(10px);
+        }
+
+        .file-structure {
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 1.1em;
+            text-align: left;
+            margin: 15px 0;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .slide-counter {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1.1em;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .warning {
+            color: #ff6b6b;
+        }
+
+        .success {
+            color: #51cf66;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .practical-example {
+            background: linear-gradient(45deg, rgba(255,215,0,0.1), rgba(255,255,255,0.1));
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Introduction -->
+        <div class="slide active">
+            <h1>Les Templates dans Drupal</h1>
+            <div class="code-block">
+                🎯 Objectifs de cette présentation :<br>
+                • Comprendre le système de templates<br>
+                • Maîtriser Twig et la personnalisation<br>
+                • Appliquer les bonnes pratiques<br>
+                • Découvrir les outils utiles
+            </div>
+        </div>
+
+        <!-- Slide 2: Qu'est-ce qu'un template -->
+        <div class="slide">
+            <h2>Qu'est-ce qu'un template ?</h2>
+            <div class="practical-example">
+                <h3>Définition</h3>
+                <p>Un template est un fichier qui détermine l'<span class="highlight">apparence HTML</span> d'un élément dans une page.</p>
+                <p>Drupal utilise le moteur <span class="highlight">Twig</span> depuis Drupal 8.</p>
+            </div>
+            
+            <h3>Pourquoi utiliser des templates ?</h3>
+            <ul>
+                <li><span class="success">✅</span> Séparer la logique métier de la présentation</li>
+                <li><span class="success">✅</span> Faciliter la personnalisation sans modifier le cœur</li>
+                <li><span class="success">✅</span> Réutilisabilité et maintenabilité</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Architecture des thèmes -->
+        <div class="slide">
+            <h2>Architecture des thèmes</h2>
+            <div class="file-structure">
+themes/custom/mon_theme/<br>
+├── mon_theme.info.yml<br>
+├── mon_theme.libraries.yml<br>
+├── css/<br>
+├── js/<br>
+├── templates/<br>
+│   ├── page.html.twig<br>
+│   ├── node.html.twig<br>
+│   └── block.html.twig<br>
+├── images/<br>
+└── theme-settings.php
+            </div>
+
+            <div class="code-block">
+<strong>Fichier .info.yml :</strong><br>
+name: 'Mon Thème'<br>
+type: theme<br>
+base theme: classy<br>
+core_version_requirement: ^10<br>
+libraries:<br>
+  - mon_theme/global-styling
+            </div>
+        </div>
+
+        <!-- Slide 4: Système de rendu -->
+        <div class="slide">
+            <h2>Système de rendu (Render API)</h2>
+            <h3>Processus de rendu :</h3>
+            <div class="practical-example">
+                <p><strong>1.</strong> Drupal récupère les données (entité, bloc, vue…)</p>
+                <p><strong>2.</strong> Un tableau de rendu est créé (#type, #markup, #theme)</p>
+                <p><strong>3.</strong> Drupal choisit un fichier Twig pour le rendu final</p>
+            </div>
+
+            <div class="code-block">
+<strong>Exemple :</strong><br>
+return [<br>
+  '#theme' => 'my_custom_template',<br>
+  '#title' => 'Mon titre',<br>
+  '#description' => 'Ma description',<br>
+];
+            </div>
+        </div>
+
+        <!-- Slide 5: Twig - Syntaxe de base -->
+        <div class="slide">
+            <h2>Twig : Le moteur de template</h2>
+            <h3>Syntaxe de base :</h3>
+            <div class="code-block">
+&lt;h1&gt;{{ title }}&lt;/h1&gt;<br><br>
+
+{% if content %}<br>
+  &lt;div&gt;{{ content }}&lt;/div&gt;<br>
+{% else %}<br>
+  &lt;p&gt;Aucun contenu disponible.&lt;/p&gt;<br>
+{% endif %}
+            </div>
+
+            <h3>Filtres Twig utiles :</h3>
+            <ul>
+                <li><span class="highlight">|escape</span> : échappe les caractères HTML</li>
+                <li><span class="highlight">|raw</span> : rend du HTML brut</li>
+                <li><span class="highlight">|length</span> : longueur d'un tableau</li>
+                <li><span class="highlight">|join(', ')</span> : joindre des éléments</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Personnalisation des templates -->
+        <div class="slide">
+            <h2>Personnalisation des templates</h2>
+            <h3>Cascade des templates :</h3>
+            <p>Drupal essaie d'abord le plus spécifique, puis remonte :</p>
+            <div class="code-block">
+node--article--teaser.html.twig<br>
+→ node--article.html.twig<br>
+→ node.html.twig
+            </div>
+
+            <div class="practical-example">
+                <h3>Exemples de surcharge :</h3>
+                <p>• Pour un type de contenu "article" : <br><span class="highlight">node--article.html.twig</span></p>
+                <p>• Pour une vue en mode teaser : <br><span class="highlight">views-view--news--page-1.html.twig</span></p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Debug des variables -->
+        <div class="slide">
+            <h2>Explorer les variables</h2>
+            <div class="practical-example">
+                <p>Installez le module <span class="highlight">Devel</span>, activez <span class="highlight">Twig Debug</span> dans services.yml</p>
+            </div>
+
+            <div class="code-block">
+<strong>Dans vos templates Twig :</strong><br><br>
+{{ dump() }}<br><br>
+<strong>ou</strong><br><br>
+{{ kint(content) }}
+            </div>
+
+            <p>Ces fonctions vous permettent d'explorer toutes les variables disponibles dans votre template.</p>
+        </div>
+
+        <!-- Slide 8: CSS et JS -->
+        <div class="slide">
+            <h2>Ajouter du style et du JS</h2>
+            <div class="code-block">
+<strong>Fichier .libraries.yml :</strong><br>
+global-styling:<br>
+  version: 1.x<br>
+  css:<br>
+    theme:<br>
+      css/style.css: {}<br>
+  js:<br>
+    js/script.js: {}<br>
+  dependencies:<br>
+    - core/jquery
+            </div>
+
+            <div class="code-block">
+<strong>Dans page.html.twig :</strong><br>
+{{ attach_library('mon_theme/global-styling') }}
+            </div>
+        </div>
+
+        <!-- Slide 9: Sous-thèmes -->
+        <div class="slide">
+            <h2>Thèmes de base et sous-thèmes</h2>
+            <h3>Créer un sous-thème :</h3>
+            <ol style="margin-left: 30px;">
+                <li>Copier un thème de base (comme classy)</li>
+                <li>Créer un fichier .info.yml avec <span class="highlight">base theme: classy</span></li>
+                <li>Surcharger uniquement les templates nécessaires</li>
+            </ol>
+
+            <div class="practical-example">
+                <p><span class="success">✅ Avantage :</span> Hériter des styles et templates de base tout en personnalisant</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Bonnes pratiques -->
+        <div class="slide">
+            <h2>Bonnes pratiques</h2>
+            <ul>
+                <li><span class="warning">❌</span> Ne jamais mettre de logique métier dans les .twig</li>
+                <li><span class="success">✅</span> Utiliser les fichiers *.preprocess.php pour préparer les variables</li>
+                <li><span class="success">✅</span> Surcharger uniquement quand nécessaire</li>
+                <li><span class="success">✅</span> Garder les templates lisibles et modulaires</li>
+            </ul>
+
+            <div class="code-block">
+<strong>Exemple theme.theme :</strong><br>
+function mon_theme_preprocess_node(&$variables) {<br>
+  if ($variables['node']->bundle() == 'article') {<br>
+    $variables['custom_class'] = 'article-special';<br>
+  }<br>
+}
+            </div>
+        </div>
+
+        <!-- Slide 11: Outils utiles -->
+        <div class="slide">
+            <h2>Outils et ressources utiles</h2>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <h3>🔧 Modules</h3>
+                    <ul>
+                        <li>Devel (kint, dump)</li>
+                        <li>Twig Tweak</li>
+                        <li>Theme Debug</li>
+                    </ul>
+                </div>
+                <div class="tool-card">
+                    <h3>📚 Documentation</h3>
+                    <ul>
+                        <li>Drupal Theming Guide</li>
+                        <li>Twig pour Drupal</li>
+                    </ul>
+                </div>
+                <div class="tool-card">
+                    <h3>💻 IDE</h3>
+                    <ul>
+                        <li>VS Code + Twig Language 2</li>
+                        <li>Drupal Snippets</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Conclusion -->
+        <div class="slide">
+            <h1>Merci !</h1>
+            <div class="practical-example">
+                <h2>Récapitulatif</h2>
+                <ul>
+                    <li>✅ L'architecture des thèmes Drupal</li>
+                    <li>✅ La syntaxe Twig et ses filtres</li>
+                    <li>✅ La personnalisation des templates</li>
+                    <li>✅ Les bonnes pratiques de développement</li>
+                    <li>✅ Les outils de debug et développement</li>
+                </ul>
+            </div>
+            <p class="intro-text">🚀 <span class="highlight">Prêt à créer des thèmes Drupal exceptionnels !</span></p>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" id="prevBtn">← Précédent</button>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+        </div>
+        <button class="nav-button" id="nextBtn">Suivant →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            // Update button states
+            document.getElementById('prevBtn').style.opacity = currentSlide === 0 ? '0.5' : '1';
+            document.getElementById('nextBtn').style.opacity = currentSlide === totalSlides - 1 ? '0.5' : '1';
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+        
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'Home') {
+                showSlide(0);
+            } else if (e.key === 'End') {
+                showSlide(totalSlides - 1);
+            }
+        });
+        
+        // Initialize
+        showSlide(0);
+        
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleGesture();
+        });
+        
+        function handleGesture() {
+            if (touchEndX < touchStartX - 50) {
+                nextSlide();
+            }
+            if (touchEndX > touchStartX + 50) {
+                prevSlide();
+            }
+        }
+    </script>
+</body>
+</html>
